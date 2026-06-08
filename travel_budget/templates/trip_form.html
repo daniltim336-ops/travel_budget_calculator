@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ title }}</h1>
+{% if errors %}
+<ul class="errors">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>
+{% endif %}
+<form class="form" method="post">
+    <label>Название
+        <input name="title" value="{{ request.form.get('title', trip['title'] if trip else '') }}" placeholder="Казань 2026">
+    </label>
+    <label>Место
+        <input name="place" value="{{ request.form.get('place', trip['place'] if trip else '') }}" placeholder="Казань">
+    </label>
+    <div class="form-row">
+        <label>Бюджет
+            <input name="budget" type="number" step="0.01" value="{{ request.form.get('budget', trip['budget'] if trip else '0') }}">
+        </label>
+        <label>Валюта
+            <input name="currency" value="{{ request.form.get('currency', trip['currency'] if trip else 'RUB') }}">
+        </label>
+    </div>
+    <div class="form-row">
+        <label>Дата начала
+            <input name="start_date" type="date" value="{{ request.form.get('start_date', trip['start_date'] if trip else '') }}">
+        </label>
+        <label>Дата окончания
+            <input name="end_date" type="date" value="{{ request.form.get('end_date', trip['end_date'] if trip else '') }}">
+        </label>
+    </div>
+    <button class="button" type="submit">Сохранить</button>
+</form>
+{% endblock %}

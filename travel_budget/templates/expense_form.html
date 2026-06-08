@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ title }}</h1>
+<p class="muted-text">Поездка: {{ trip['title'] }}</p>
+{% if errors %}
+<ul class="errors">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>
+{% endif %}
+<form class="form" method="post">
+    <label>Категория
+        <select name="category">
+            {% set current = request.form.get('category', expense['category'] if expense else 'Еда') %}
+            {% for category in categories %}
+            <option value="{{ category }}" {% if category == current %}selected{% endif %}>{{ category }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Описание
+        <input name="description" value="{{ request.form.get('description', expense['description'] if expense else '') }}" placeholder="Билет на поезд">
+    </label>
+    <div class="form-row">
+        <label>Сумма
+            <input name="amount" type="number" step="0.01" value="{{ request.form.get('amount', expense['amount'] if expense else '') }}">
+        </label>
+        <label>Дата
+            <input name="expense_date" type="date" value="{{ request.form.get('expense_date', expense['expense_date'] if expense else '') }}">
+        </label>
+    </div>
+    <button class="button" type="submit">Сохранить расход</button>
+</form>
+{% endblock %}

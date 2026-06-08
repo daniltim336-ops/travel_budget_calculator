@@ -1,0 +1,62 @@
+* { box-sizing: border-box; }
+:root {
+    --bg: #f7f3ec;
+    --text: #1d2733;
+    --muted: #6f7782;
+    --card: #ffffff;
+    --accent: #006d77;
+    --accent-2: #83c5be;
+    --danger: #ba3b46;
+    --line: #e6ded3;
+}
+body {
+    margin: 0;
+    font-family: Inter, Arial, sans-serif;
+    background: radial-gradient(circle at top left, #e5faf6 0, #f7f3ec 32rem);
+    color: var(--text);
+}
+a { color: var(--accent); text-decoration: none; }
+.topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 6vw; background: rgba(255,255,255,.82); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2;
+}
+.brand { font-weight: 800; color: var(--text); font-size: 1.2rem; }
+nav { display: flex; gap: 1rem; align-items: center; }
+.container { width: min(1100px, 88vw); margin: 2rem auto; }
+.hero, .detail-head { display: flex; justify-content: space-between; gap: 2rem; align-items: center; margin: 2rem 0; }
+.hero h1, .detail-head h1 { font-size: clamp(2rem, 4vw, 4rem); line-height: 1.05; margin: .3rem 0; }
+.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; font-weight: 700; font-size: .78rem; }
+.button, button { border: 0; padding: .8rem 1rem; border-radius: 999px; background: var(--accent); color: white; font-weight: 700; cursor: pointer; display: inline-block; }
+.button.small { padding: .55rem .8rem; }
+.button.ghost { background: #e5faf6; color: var(--accent); }
+.danger { background: var(--danger); }
+.link-danger { background: transparent; color: var(--danger); padding: 0; }
+.search, .toolbar { display: flex; justify-content: space-between; gap: 1rem; margin: 1.5rem 0; align-items: center; }
+.search input, input, select { width: 100%; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 1rem; background: white; font: inherit; }
+.search input { max-width: 520px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.card, .summary div, .form, .table, .empty { background: var(--card); border: 1px solid var(--line); border-radius: 1.5rem; padding: 1.2rem; box-shadow: 0 16px 40px rgba(28,35,45,.08); }
+.card-header { display: flex; justify-content: space-between; gap: 1rem; }
+.card h2 { margin: 0; } .card p { color: var(--muted); }
+.badge { background: #f0fbf9; color: var(--accent); padding: .35rem .65rem; border-radius: 999px; font-size: .85rem; font-weight: 700; }
+.badge.muted { background: #f2f0ec; color: var(--muted); }
+.metrics { display: flex; justify-content: space-between; color: var(--muted); gap: .5rem; margin: 1rem 0; }
+.progress { height: .7rem; background: #ede8df; border-radius: 999px; overflow: hidden; margin: 1rem 0; }
+.progress.big { height: 1rem; }
+.progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: inherit; }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+.summary span { display: block; color: var(--muted); margin-bottom: .35rem; }
+.summary strong { font-size: 1.5rem; }
+.actions, .row-actions { display: flex; gap: .75rem; align-items: center; }
+.form { max-width: 720px; display: grid; gap: 1rem; }
+.form label { display: grid; gap: .45rem; font-weight: 700; }
+.form-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.errors { background: #fff0f0; color: var(--danger); border: 1px solid #ffd6d6; border-radius: 1rem; padding: 1rem 1.4rem; }
+.table { width: 100%; border-collapse: separate; border-spacing: 0; overflow: hidden; }
+th, td { text-align: left; padding: 1rem; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-size: .9rem; }
+.footer { text-align: center; color: var(--muted); padding: 2rem; }
+.big-empty { text-align: center; padding: 4rem 2rem; }
+.muted-text { color: var(--muted); }
+@media (max-width: 720px) { .hero, .detail-head, .search, .toolbar { flex-direction: column; align-items: stretch; } .form-row { grid-template-columns: 1fr; } }

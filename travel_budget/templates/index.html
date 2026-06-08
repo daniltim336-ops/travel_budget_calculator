@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Планирование бюджета</p>
+        <h1>Контролируйте расходы в путешествиях</h1>
+        <p>Создавайте поездки, добавляйте траты и сразу видьте остаток бюджета.</p>
+    </div>
+    <a class="button" href="{{ url_for('budget.create_trip') }}">+ Новая поездка</a>
+</section>
+
+<form class="search" method="get">
+    <input type="search" name="q" value="{{ query }}" placeholder="Поиск по названию или месту">
+    <button type="submit">Найти</button>
+    {% if query %}<a href="{{ url_for('budget.index') }}">Сбросить</a>{% endif %}
+</form>
+
+<div class="grid">
+    {% for trip in trips %}
+    {% set percent = 0 if trip['budget'] <= 0 else ((trip['spent'] / trip['budget'] * 100)|round(0, 'floor')) %}
+    <article class="card">
+        <div class="card-header">
+            <div>
+                <h2>{{ trip['title'] }}</h2>
+                <p>{{ trip['place'] }}</p>
+            </div>
+            <span class="badge">{{ trip['currency'] }}</span>
+        </div>
+        <div class="metrics">
+            <span>Бюджет: <strong>{{ '%.0f'|format(trip['budget']) }}</strong></span>
+            <span>Потрачено: <strong>{{ '%.0f'|format(trip['spent']) }}</strong></span>
+        </div>
+        <div class="progress"><span style="width: {{ 100 if percent > 100 else percent }}%"></span></div>
+        <a class="button ghost" href="{{ url_for('budget.trip_detail', trip_id=trip['id']) }}">Открыть</a>
+    </article>
+    {% else %}
+    <div class="empty">Пока нет поездок. Создайте первую поездку и добавьте расходы.</div>
+    {% endfor %}
+</div>
+{% endblock %}

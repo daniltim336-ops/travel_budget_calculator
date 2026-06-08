@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="detail-head">
+    <div>
+        <p class="eyebrow">{{ trip['place'] }}</p>
+        <h1>{{ trip['title'] }}</h1>
+        <p>{{ trip['start_date'] or 'дата не указана' }} — {{ trip['end_date'] or 'дата не указана' }}</p>
+    </div>
+    <div class="actions">
+        <a class="button ghost" href="{{ url_for('budget.edit_trip', trip_id=trip['id']) }}">Редактировать</a>
+        <form method="post" action="{{ url_for('budget.delete_trip', trip_id=trip['id']) }}" onsubmit="return confirm('Удалить поездку?')">
+            <button class="danger" type="submit">Удалить</button>
+        </form>
+    </div>
+</section>
+
+<section class="summary">
+    <div><span>Бюджет</span><strong>{{ '%.0f'|format(trip['budget']) }} {{ trip['currency'] }}</strong></div>
+    <div><span>Потрачено</span><strong>{{ '%.0f'|format(summary.spent) }} {{ trip['currency'] }}</strong></div>
+    <div><span>Осталось</span><strong>{{ '%.0f'|format(summary.remaining) }} {{ trip['currency'] }}</strong></div>
+</section>
+<div class="progress big"><span style="width: {{ summary.percent }}%"></span></div>
+
+<div class="toolbar">
+    <form method="get">
+        <select name="category">
+            <option value="">Все категории</option>
+            {% for category in categories %}
+            <option value="{{ category }}" {% if category == active_category %}selected{% endif %}>{{ category }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Фильтр</button>
+    </form>
+    <a class="button" href="{{ url_for('budget.create_expense', trip_id=trip['id']) }}">+ Добавить расход</a>
+</div>
+
+<table class="table">
+    <thead><tr><th>Дата</th><th>Категория</th><th>Описание</th><th>Сумма</th><th></th></tr></thead>
+    <tbody>
+    {% for expense in expenses %}
+        <tr>
+            <td>{{ expense['expense_date'] or '—' }}</td>
+            <td><span class="badge muted">{{ expense['category'] }}</span></td>
+            <td>{{ expense['description'] }}</td>
+            <td>{{ '%.0f'|format(expense['amount']) }} {{ trip['currency'] }}</td>
+            <td class="row-actions">
+                <a href="{{ url_for('budget.edit_expense', expense_id=expense['id']) }}">Изм.</a>
+                <form method="post" action="{{ url_for('budget.delete_expense', expense_id=expense['id']) }}">
+                    <button class="link-danger" type="submit">Удал.</button>
+                </form>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="5">Расходов пока нет.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

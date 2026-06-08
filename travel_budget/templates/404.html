@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="empty big-empty">
+    <h1>404 — не найдено</h1>
+    <p>Такой поездки или расхода нет. Вернитесь на главную страницу.</p>
+    <a class="button" href="{{ url_for('budget.index') }}">На главную</a>
+</section>
+{% endblock %}
